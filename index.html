@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mathematics Around Us · Rawan Adel Abdulmalik, IYMC Ambassador, Egypt</title>
+<meta name="description" content="An interactive digital exhibition on the mathematics hidden in architecture, nature, space, everyday life and probability. Open to learners everywhere.">
+<style>
+:root{--bg:#faf6ec;--ink:#14213d;--gold:#a88a3d;--mut:#4d566b;--card:#fffdf7;--line:#e3dcc6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1630;--ink:#f3ecd9;--gold:#d3b45f;--mut:#aab1c5;--card:#14203f;--line:#2a3558}}
+:root[data-theme=dark]{--bg:#0d1630;--ink:#f3ecd9;--gold:#d3b45f;--mut:#aab1c5;--card:#14203f;--line:#2a3558}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;font-size:14px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid transparent;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{border-color:var(--gold)}
+nav a.on::before{content:"\25CF\00a0";color:var(--gold)}
+main,header.h,footer{max-width:880px;margin:auto;padding:0 20px}
+header.h{padding-top:12vh;padding-bottom:8vh}
+.k{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold);margin:0 0 10px}
+h1{font-size:clamp(2.4rem,9vw,4.6rem)}
+.sub{font-family:Georgia,serif;font-size:1.25rem;color:var(--mut);font-style:italic;margin:14px 0 24px}
+.pgw{height:3px;background:var(--line);margin:18px 0 6px}#bar{height:3px;width:0;background:var(--gold);transition:width .6s}
+section{padding:9vh 0 4vh;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:18px}
+.steps p{margin:0 0 12px;animation:f .7s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button,.btn{font:inherit;font-size:15px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:99px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 6px 4px 0}
+button.s{background:transparent;color:var(--ink);border-color:var(--gold)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lab,.quiz{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin:22px 0}
+.lab h3,.quiz h3{font-size:1.2rem;margin-bottom:10px}
+canvas{display:block;width:100%;max-width:420px;height:auto;margin:10px auto;touch-action:none;border:1px solid var(--line);border-radius:4px}
+label{display:block;font-size:15px;margin:8px 0}input[type=range]{width:100%;accent-color:var(--gold)}
+.o{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;margin:6px 0}
+.o:hover{border-color:var(--gold)}
+.out{font-family:Georgia,serif;font-size:1.05rem;min-height:1.6em}
+.fb{color:var(--gold);font-weight:600;margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.w{overflow-x:auto}
+footer{padding-top:6vh;padding-bottom:10vh;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer li{margin:6px 0}
+@media(min-width:760px){body{font-size:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}}
+.fl{display:inline-block;width:1.4em;height:.93em;vertical-align:-.1em;border:1px solid var(--line);border-radius:2px}
+.id{display:grid;gap:10px;margin:28px 0 0;padding:18px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--card);font-size:15px}
+.id dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.id dd{margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:4px}
+.hb{font-size:17px;padding:12px 28px}
+footer a,.ref a{color:var(--ink)}footer ol{padding-left:20px}
+@media(min-width:760px){.id{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#ce1126"/><rect y="1.333" width="3" height=".667" fill="#000"/></symbol></svg>
+<nav aria-label="Exhibition sections"><a href="#a" data-k="a">I Architecture</a><a href="#b" data-k="b">II Nature</a><a href="#c" data-k="c">III Space</a><a href="#d" data-k="d">IV Everyday life</a><a href="#e" data-k="e">V Probability</a><a href="#f">Final challenge</a><a href="#about">About the creator</a></nav>
+<header class="h"><p class="k">An international digital exhibition · <svg class="fl" aria-hidden="true"><use href="#eg"/></svg> Egypt</p><h1>The Mathematics Around Us</h1><p class="sub">Discovering the mathematics hidden in everyday life.</p>
+<p>Mathematics lives far beyond classrooms and textbooks. This exhibition connects architecture, nature, astronomy, everyday systems and probability through experiments you can touch. It was created by Rawan Adel Abdulmalik, a student from Egypt and IYMC Ambassador, to help learners discover mathematics through observation, experimentation and curiosity.</p><p>It is open to learners everywhere. The text is in English, and the demonstrations are visual so they can be explored in any language. Visit the five galleries and answer one question in each to mark it as explored.</p>
+<div class="pgw"><div id="bar"></div></div><p id="pg" role="status" style="font-size:14px;color:var(--mut);margin:0">0 of 5 sections explored</p>
+<p><a class="btn hb" href="#a">Explore the Exhibition</a></p><dl class="id"><div><dt>Creator</dt><dd>Rawan Adel Abdulmalik</dd></div><div><dt>Role</dt><dd>IYMC Ambassador</dd></div><div><dt>Country</dt><dd><svg class="fl" aria-hidden="true"><use href="#eg"/></svg> Egypt</dd></div><div><dt>Project</dt><dd>The Mathematics Around Us</dd></div></dl></header>
+<main id="main">
+
+<section id="a"><p class="k">Gallery I</p><h2>Mathematics in Architecture</h2>
+<div class="steps"><p>A <b>symmetry</b> is a transformation (a rotation, reflection or translation) that leaves a pattern looking unchanged. A regular n-sided polygon has rotational symmetry of 360°/n. A <b>tessellation</b> covers a plane with no gaps or overlaps; the only regular polygons that do this alone are triangles, squares and hexagons.</p>
+<p hidden>Repeating geometric designs fill walls and ceilings in Islamic architecture, built from circles, polygons and star shapes. Lu and Steinhardt (2007) analysed medieval girih tile patterns, including the 15th-century Darb-i Imam shrine in Isfahan, and argued that some closely resemble quasicrystalline tilings [1].</p>
+<p hidden>Mathematicians have proved there are exactly 17 kinds of repeating plane pattern (the wallpaper groups). Classifying symmetry helps designers, crystallographers and engineers describe and build structures.</p>
+<button class="more s">Continue reading</button></div>
+<div class="lab"><h3>Experiment: Kaleidoscope</h3><p>Draw on the canvas; your stroke is repeated by rotation (and optionally reflection).</p>
+<canvas id="ka" width="360" height="360" role="img" aria-label="Drawing canvas with symmetric patterns"></canvas>
+<label>Rotations around the centre: <b id="av">6</b><input id="an" type="range" min="2" max="12" value="6" aria-label="Number of rotations"></label>
+<label><input id="am" type="checkbox" checked> Add mirror reflections</label>
+<p class="out" id="ai"></p><button id="as">Draw a sample</button><button class="s" id="ac">Clear</button></div>
+<div class="quiz" data-k="a"></div></section>
+
+<section id="b"><p class="k">Gallery II</p><h2>Mathematics in Nature</h2>
+<div class="steps"><p>The <b>Fibonacci sequence</b> begins 1, 1, 2, 3, 5, 8, 13… and each term is the sum of the previous two. Ratios of consecutive terms approach the golden ratio φ ≈ 1.618.</p>
+<p hidden>In many sunflower heads and pine cones, seeds lie along two families of spirals whose counts are often consecutive Fibonacci numbers, such as 34 and 55 [3]. This is common, not universal. Many natural spirals are not Fibonacci spirals: a nautilus shell is close to a logarithmic spiral, but it is not generally a golden spiral.</p>
+<p hidden>Vogel (1979) [2] modelled a seed head by turning a fixed angle between successive seeds. Near the golden angle (about 137.5°) seeds spread evenly; many other angles leave gaps. Nature uses other mathematics too: honeybee comb is a hexagonal tiling, and the Honeycomb Conjecture, proved by Hales [4], states that hexagons divide a plane into equal areas with the least total perimeter.</p>
+<button class="more s">Continue reading</button></div>
+<div class="lab"><h3>Experiment: Seed spiral</h3><p>Each of 900 seeds is placed at a distance proportional to √n and turned by the chosen angle from the last.</p>
+<canvas id="kb" width="360" height="360" role="img" aria-label="Seed pattern generated by a turning angle"></canvas>
+<label>Angle per seed: <b id="bv"></b><input id="bs" type="range" min="90" max="180" step="0.1" value="137.5" aria-label="Angle per seed in degrees"></label>
+<button class="s pre" data-v="137.5">Golden angle 137.5°</button><button class="s pre" data-v="137">137.0°</button><button class="s pre" data-v="120">120°</button><button class="s pre" data-v="144">144°</button>
+<p style="font-size:15px;color:var(--mut)">Notice how a tiny change from 137.5° opens gaps, and how simple fractions of a turn (120° = 1/3, 144° = 2/5) collapse into a few arms.</p></div>
+<div class="quiz" data-k="b"></div></section>
+
+<section id="c"><p class="k">Gallery III</p><h2>Mathematics in Space</h2>
+<div class="steps"><p><b>Kepler's third law</b>: the square of a planet's orbital period T (in years) equals the cube of its semi-major axis a (in astronomical units): T² = a³. One astronomical unit (AU) is the mean Earth–Sun distance, about 149.6 million km [5].</p>
+<p hidden>Jupiter has a ≈ 5.2 AU, so T ≈ 5.2<sup>1.5</sup> ≈ 11.9 years, which matches observation. Light takes about 8.3 minutes to travel 1 AU (149.6 million km divided by the speed of light).</p>
+<p hidden>Because orbits obey equations, we can predict positions, eclipses and spacecraft paths years ahead. In this exhibit orbit radii use a square-root scale so every planet fits; true distances differ far more, and real orbits are slightly elliptical rather than circular.</p>
+<button class="more s">Continue reading</button></div>
+<div class="lab"><h3>Visualisation: Orbits from T² = a³</h3>
+<canvas id="kc" width="360" height="360" role="img" aria-label="Animated orbits of Mercury to Saturn"></canvas>
+<label>Speed: <b id="cs2"></b> years per second<input id="cs" type="range" min="0.05" max="3" step="0.05" value="0.5" aria-label="Simulation speed"></label>
+<button id="cp">Pause</button><button class="s" id="cr">Restart</button><p class="out" id="cy"></p>
+<div class="w"><table><thead><tr><th>Planet<th>a (AU)<th>Predicted T = a<sup>1.5</sup> (years)<th>Observed T (years)</tr></thead><tbody id="ct"></tbody></table></div><p style="font-size:15px;color:var(--mut)">Semi-major axes and observed sidereal periods are from NASA's Planetary Fact Sheet [5]. Predicted and observed periods agree to within about 1%.</p></div>
+<div class="quiz" data-k="c"></div></section>
+
+<section id="d"><p class="k">Gallery IV</p><h2>Mathematics in Everyday Life</h2>
+<div class="steps"><p>A <b>graph</b> is a set of points joined by connections. A map becomes a graph: junctions are points, streets are connections. <b>Breadth-first search</b> explores outward one step at a time and finds a route with the fewest steps when every step costs the same [6].</p>
+<p hidden>Route planners use related algorithms; Dijkstra's algorithm handles roads with different travel times. Ratios work the same way in daily life: a recipe scaled by one constant factor keeps its taste because the ratios stay fixed. A4 paper has sides in the ratio 1 : √2, so folding it in half gives two sheets of the same shape.</p>
+<p hidden>Why it matters: shortest paths and ratios let us plan routes, scale designs and share resources without guessing.</p>
+<button class="more s">Continue reading</button></div>
+<div class="lab"><h3>Experiment: Shortest path</h3><p>Tap squares to place or remove walls. Gold shows a shortest route from the top-left to the bottom-right (moves are up, down, left or right).</p>
+<canvas id="kd" width="360" height="360" role="img" aria-label="Eight by eight grid for shortest path"></canvas>
+<p class="out" id="dv"></p><button class="s" id="dr">Random walls</button><button class="s" id="dc">Clear walls</button></div>
+<div class="lab"><h3>Experiment: Scaling a recipe</h3><p>Illustrative dough: per serving 50 g flour, 30 ml water, 1 g salt.</p>
+<label>Servings: <b id="rv">4</b><input id="rs" type="range" min="1" max="12" value="4" aria-label="Servings"></label>
+<p class="out" id="ro"></p></div>
+<div class="quiz" data-k="d"></div></section>
+
+<section id="e"><p class="k">Gallery V</p><h2>Probability and Decision-Making</h2>
+<div class="steps"><p><b>Probability</b> measures how likely an event is, from 0 (impossible) to 1 (certain). For equally likely outcomes, P = favourable outcomes ÷ total outcomes.</p>
+<p hidden>Two fair dice give 36 equally likely pairs. Six of them total 7, so P(7) = 6/36 = 1/6, while a total of 12 has probability 1/36.</p>
+<p hidden>Short runs are noisy. The <b>law of large numbers</b> [7] says observed frequencies tend toward the true probabilities as trials increase. Past results do not change the next independent roll. Thinking mathematically about risk, for example by comparing expected outcomes, helps us weigh choices instead of relying on feelings alone.</p>
+<button class="more s">Continue reading</button></div>
+<div class="lab"><h3>Experiment: Two dice</h3><p>Bars show how often each total appeared; gold marks show the theoretical probability.</p>
+<canvas id="ke" width="360" height="220" role="img" aria-label="Histogram of two dice totals"></canvas>
+<p class="out" id="ev">No rolls yet.</p>
+<button class="r" data-n="1">Roll 1</button><button class="r" data-n="100">Roll 100</button><button class="r" data-n="1000">Roll 1000</button><button class="s" id="er">Reset</button></div>
+<div class="quiz" data-k="e"></div></section>
+
+<section id="f"><p class="k">Finale</p><h2>Final exploration challenge</h2>
+<p>Three questions draw on every gallery. Keep choosing until you find the right answer.</p>
+<div class="quiz" data-k="f1"></div><div class="quiz" data-k="f2"></div><div class="quiz" data-k="f3"></div>
+<p class="out" id="fs" role="status"></p></section>
+<section id="about"><p class="k">The creator</p><h2>About the Creator</h2><p style="font-family:Georgia,serif;font-size:1.3rem;margin:0"><b>Rawan Adel Abdulmalik</b></p><p style="color:var(--mut);margin-top:4px">Egypt <svg class="fl" aria-hidden="true"><use href="#eg"/></svg> | IYMC Ambassador</p><p>Rawan created The Mathematics Around Us to make mathematical ideas more accessible and to help students discover mathematics through observation, experimentation and curiosity. Each gallery begins with something visitors can see, such as a tiled pattern, a sunflower, an orbit, a route or a dice roll, and invites them to test the idea themselves.</p></section></main>
+<footer><p class="k">Credits</p><h3 style="font-size:1.15rem">Created by Rawan Adel Abdulmalik<br>IYMC Ambassador — Egypt <svg class="fl" aria-hidden="true"><use href="#eg"/></svg></h3>
+<p>This is an independent educational initiative created by Rawan Adel Abdulmalik in her capacity as an IYMC Ambassador. It is not an official IYMC publication or an officially commissioned project.</p>
+<p>The International Youth Math Challenge is an online mathematics competition: <a href="https://www.iymc.info">www.iymc.info</a>. The IYMC name appears here only to credit the creator's role, and this exhibition does not use the IYMC logo.</p>
+<p>Open to learners everywhere. English is the primary language.</p>
+<h3 style="font-size:1rem;margin-top:22px">References</h3><ol class="ref">
+<li>Lu, P. J. &amp; Steinhardt, P. J. (2007). Decagonal and quasicrystalline tilings in medieval Islamic architecture. <i>Science</i>, 315(5815), 1106–1110. <a href="https://doi.org/10.1126/science.1135491">doi:10.1126/science.1135491</a></li>
+<li>Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences</i>, 44(3–4), 179–189. <a href="https://doi.org/10.1016/0025-5564(79)90080-4">doi:10.1016/0025-5564(79)90080-4</a></li>
+<li>Douady, S. &amp; Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters</i>, 68(13), 2098–2101. <a href="https://doi.org/10.1103/PhysRevLett.68.2098">doi:10.1103/PhysRevLett.68.2098</a></li>
+<li>Hales, T. C. (2001). The honeycomb conjecture. <i>Discrete &amp; Computational Geometry</i>, 25(1), 1–22. <a href="https://doi.org/10.1007/s004540010071">doi:10.1007/s004540010071</a></li>
+<li>NASA Space Science Data Coordinated Archive. Planetary Fact Sheet (semi-major axes, sidereal orbit periods). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">nssdc.gsfc.nasa.gov/planetary/factsheet</a></li>
+<li>Cormen, T. H., Leiserson, C. E., Rivest, R. L. &amp; Stein, C. (2022). <i>Introduction to Algorithms</i>, 4th ed. MIT Press. ISBN 9780262046305 (breadth-first search; Dijkstra's algorithm).</li>
+<li>Grinstead, C. M. &amp; Snell, J. L. (1997). <i>Introduction to Probability</i>, 2nd ed. American Mathematical Society. Free edition: <a href="https://chance.dartmouth.edu/book.html">chance.dartmouth.edu/book.html</a></li></ol>
+<p>Some statements are standard mathematical facts rather than findings from one source: the ratio of consecutive Fibonacci numbers approaching φ, the 17 wallpaper groups, the 1 : √2 ratio of A-series paper, and the dice counts.</p></footer>
+
+<script>
+const $=s=>document.querySelector(s),cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),TAU=Math.PI*2,
+pt=(e,c)=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+document.querySelectorAll('.steps').forEach(s=>{const b=s.querySelector('.more');b.onclick=()=>{const h=s.querySelector('p[hidden]');if(h)h.hidden=false;if(!s.querySelector('p[hidden]'))b.hidden=true}});
+/* quizzes and progress */
+const Q={a:{q:"A regular hexagon maps onto itself when rotated. What is its smallest rotation angle?",o:["30°","60°","120°"],c:1,e:"360° ÷ 6 = 60°."},
+b:{q:"Which statement is accurate?",o:["Every natural spiral is a Fibonacci spiral.","Sunflower seed spirals often come in consecutive Fibonacci counts.","Fibonacci invented his sequence to describe flowers."],c:1,e:"It is common in some plants, but not a rule for all spirals."},
+c:{q:"A planet has a semi-major axis of 4 AU. By T² = a³, its period is:",o:["4 years","8 years","16 years"],c:1,e:"T = 4^1.5 = √64 = 8 years."},
+d:{q:"On a city grid with no obstacles, how many blocks is the shortest route from one corner to the opposite corner of a 5 × 5 block area, moving along streets?",o:["5","10","25"],c:1,e:"You must travel 5 blocks across and 5 blocks up: 10."},
+e:{q:"Which total is the most likely when rolling two fair dice?",o:["6","7","12"],c:1,e:"7 can be made 6 ways out of 36; 6 only 5 ways; 12 only 1 way."},
+f1:{q:"A fair coin has landed heads 5 times in a row. The probability that the next flip is heads is:",o:["less than ½","exactly ½","more than ½"],c:1,e:"Independent flips have no memory."},
+f2:{q:"Why does an angle near 137.5° spread seeds evenly?",o:["It is the same as 1/3 of a turn.","Its fraction of a turn is far from simple fractions, so seeds never line up in a few arms.","It makes every spiral count a Fibonacci number."],c:1,e:"Irrational-like turns avoid repeating lines of seeds."},
+f3:{q:"Breadth-first search on a grid finds:",o:["the fewest-step route when each step costs the same","the most scenic route","a route with the most turns"],c:0,e:"It explores outward in order of step count."}};
+const ok=new Set();
+function mark(k){ok.add(k);const m=[..."abcde"].filter(x=>ok.has(x)).length;$('#bar').style.width=m*20+'%';$('#pg').textContent=m+' of 5 sections explored';
+document.querySelectorAll('nav a[data-k]').forEach(a=>a.classList.toggle('on',ok.has(a.dataset.k)));
+if(["f1","f2","f3"].every(x=>ok.has(x)))$('#fs').textContent='Final challenge complete. '+(m==5?'You have explored the whole exhibition.':'Return to the galleries you have not yet explored.')}
+document.querySelectorAll('.quiz').forEach(el=>{const k=el.dataset.k,d=Q[k];el.innerHTML='<h3>'+(k.length>1?'Question':'Challenge')+'</h3><p>'+d.q+'</p>'+d.o.map((t,i)=>'<button class="o" data-i="'+i+'">'+t+'</button>').join('')+'<p class="fb" role="status"></p>';
+el.onclick=e=>{const b=e.target.closest('.o');if(!b)return;const f=el.querySelector('.fb');if(+b.dataset.i==d.c){f.textContent='Correct. '+d.e;mark(k)}else f.textContent='Not quite. Try another answer.'}});
+/* A kaleidoscope */
+{const c=$('#ka'),x=c.getContext('2d'),N=$('#an'),M=$('#am');let p=null;const n=()=>+N.value;
+const info=()=>{$('#av').textContent=n();$('#ai').textContent=M.checked?`Dihedral group D${n()}: ${n()} rotations and ${n()} reflections (${2*n()} symmetries).`:`Cyclic group C${n()}: ${n()} rotational symmetries.`};
+function seg(a,b){x.strokeStyle=cv('--ink');x.lineWidth=1.6;x.lineCap='round';for(let k=0;k<n();k++)for(const m of M.checked?[1,-1]:[1]){x.save();x.translate(180,180);x.rotate(TAU*k/n());x.scale(1,m);x.beginPath();x.moveTo(a[0]-180,a[1]-180);x.lineTo(b[0]-180,b[1]-180);x.stroke();x.restore()}}
+function clr(){x.clearRect(0,0,360,360);x.strokeStyle=cv('--gold');x.lineWidth=1;x.beginPath();x.arc(180,180,176,0,TAU);x.stroke();info()}
+c.onpointerdown=e=>{p=pt(e,c);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(p){const q=pt(e,c);seg(p,q);p=q}};c.onpointerup=c.onpointercancel=()=>p=null;
+N.oninput=M.onchange=$('#ac').onclick=clr;
+$('#as').onclick=()=>{let q=null;for(let i=0;i<=60;i++){const t=i/60,r=30+110*t,a=t*1.4+.25*Math.sin(t*18),z=[180+r*Math.cos(a),180+r*Math.sin(a)];if(q)seg(q,z);q=z}};clr()}
+/* B phyllotaxis */
+{const c=$('#kb'),x=c.getContext('2d'),S=$('#bs');
+function dr(){const a=+S.value*Math.PI/180,K=170/30;x.clearRect(0,0,360,360);for(let i=1;i<=900;i++){const r=K*Math.sqrt(i);x.fillStyle=i>850?cv('--gold'):cv('--ink');x.beginPath();x.arc(180+r*Math.cos(i*a),180+r*Math.sin(i*a),2.1,0,TAU);x.fill()}$('#bv').textContent=(+S.value).toFixed(1)+'°'}
+S.oninput=dr;document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>{S.value=b.dataset.v;dr()});dr()}
+/* C orbits */
+{const P=[['Mercury',.387,.241],['Venus',.723,.615],['Earth',1,1],['Mars',1.524,1.881],['Jupiter',5.205,11.862],['Saturn',9.58,29.457]],c=$('#kc'),x=c.getContext('2d'),R=a=>170*Math.sqrt(a/9.58);
+let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,l=performance.now();
+$('#ct').innerHTML=P.map(p=>`<tr><td>${p[0]}<td>${p[1]}<td>${Math.pow(p[1],1.5).toFixed(2)}<td>${p[2]}`).join('');
+const sp=$('#cs'),pb=$('#cp');pb.textContent=run?'Pause':'Play';
+function draw(){x.clearRect(0,0,360,360);x.lineWidth=1;x.font='10px system-ui';for(const[n,a]of P){const r=R(a),th=TAU*t/Math.pow(a,1.5);x.strokeStyle=cv('--line');x.beginPath();x.arc(180,180,r,0,TAU);x.stroke();const px=180+r*Math.cos(th),py=180+r*Math.sin(th);x.fillStyle=cv('--ink');x.beginPath();x.arc(px,py,4,0,TAU);x.fill();x.fillText(n,px+6,py-5)}
+x.fillStyle=cv('--gold');x.beginPath();x.arc(180,180,6,0,TAU);x.fill();$('#cs2').textContent=(+sp.value).toFixed(2);$('#cy').textContent='Elapsed time: '+t.toFixed(2)+' years'}
+function f(ts){const d=Math.min((ts-l)/1000,.1);l=ts;if(run)t+=d*sp.value;draw();requestAnimationFrame(f)}
+pb.onclick=()=>{run=!run;pb.textContent=run?'Pause':'Play'};$('#cr').onclick=()=>{t=0;draw()};sp.oninput=draw;requestAnimationFrame(f)}
+/* D grid + recipe */
+{const c=$('#kd'),x=c.getContext('2d'),s=45;let w=new Set(),E='7,7';
+function bfs(){const q=[[0,0]],d={'0,0':0},pr={};while(q.length){const[i,j]=q.shift();if(i+','+j==E)break;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=i+a,v=j+b,k=u+','+v;if(u<0||v<0||u>7||v>7||w.has(k)||k in d)continue;d[k]=d[i+','+j]+1;pr[k]=[i,j];q.push([u,v])}}return[d,pr]}
+function dr(){const[d,pr]=bfs();x.clearRect(0,0,360,360);for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=w.has(i+','+j)?cv('--ink'):cv('--card');x.fillRect(i*s,j*s,s,s);x.strokeStyle=cv('--line');x.strokeRect(i*s,j*s,s,s)}
+let k=E;if(k in d){x.fillStyle=cv('--gold');while(k){const[a,b]=k.split(',');x.fillRect(a*s+12,b*s+12,s-24,s-24);k=pr[k]?pr[k].join(','):null}$('#dv').textContent='Shortest route: '+d[E]+' steps.'}else $('#dv').textContent='No route exists. Remove a wall.';
+x.fillStyle=cv('--ink');x.font='bold 14px system-ui';x.fillStyle=cv('--bg');x.fillText('',0,0);x.fillStyle=cv('--ink');x.fillText('S',6,20);x.fillText('E',7*s+30,8*s-8)}
+c.onclick=e=>{const[px,py]=pt(e,c),i=Math.floor(px/s),j=Math.floor(py/s),k=i+','+j;if(k=='0,0'||k==E)return;w.has(k)?w.delete(k):w.add(k);dr()};
+$('#dc').onclick=()=>{w=new Set();dr()};$('#dr').onclick=()=>{w=new Set();for(let i=0;i<8;i++)for(let j=0;j<8;j++){const k=i+','+j;if(k!='0,0'&&k!=E&&Math.random()<.25)w.add(k)}dr()};dr();
+const rs=$('#rs'),ro=()=>{const n=+rs.value;$('#rv').textContent=n;$('#ro').textContent=`${n*50} g flour, ${n*30} ml water, ${n} g salt. Water : flour stays 3 : 5 (60%).`};rs.oninput=ro;ro()}
+/* E dice */
+{const c=$('#ke'),x=c.getContext('2d');let ct=Array(13).fill(0),tot=0;
+function dr(){x.clearRect(0,0,360,220);const bw=360/11;x.font='11px system-ui';for(let s=2;s<=12;s++){const th=(6-Math.abs(s-7))/36,ob=tot?ct[s]/tot:0,X=(s-2)*bw;x.fillStyle=cv('--ink');x.fillRect(X+6,190-ob*600,bw-12,ob*600);x.fillStyle=cv('--gold');x.fillRect(X+3,190-th*600-2,bw-6,4);x.fillStyle=cv('--ink');x.fillText(s,X+bw/2-4,208)}
+$('#ev').textContent=tot?`${tot} rolls. Total 7 appeared ${(100*ct[7]/tot).toFixed(1)}% of the time (theory: 16.7%).`:'No rolls yet.'}
+document.querySelectorAll('.r').forEach(b=>b.onclick=()=>{for(let i=0;i<+b.dataset.n;i++){ct[2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6)]++;tot++}dr()});
+$('#er').onclick=()=>{ct.fill(0);tot=0;dr()};dr()}
+</script></body></html>
